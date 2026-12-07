@@ -26,11 +26,11 @@ export async function POST(req: Request) {
   if (body.type === "rsvp") {
     if (typeof body.attending !== "boolean") return fail("Please let us know if you can attend.", 400);
     const guests = body.attending ? Math.min(inv.maxGuests, Math.max(1, Math.round(Number(body.guests) || 1))) : 0;
-    payload = { type: "rsvp", name, attending: body.attending, guests, invitedAs };
+    payload = { sheet: "RSVP", type: "rsvp", name, attending: body.attending, guests, invitedAs };
   } else if (body.type === "wish") {
     const message = typeof body.message === "string" ? body.message.trim().slice(0, 1000) : "";
     if (!message) return fail("Please write a wish.", 400);
-    payload = { type: "wish", name, message, invitedAs };
+    payload = { sheet: "WISHES", type: "wish", name, message, invitedAs };
   } else {
     return fail("Unknown submission type", 400);
   }
