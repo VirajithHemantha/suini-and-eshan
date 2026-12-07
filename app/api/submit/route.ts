@@ -2,15 +2,15 @@ import { NextResponse } from "next/server";
 import { invitation as inv } from "../../data";
 
 // Forwards RSVPs and wishes to the Google Apps Script web app (see google-apps-script/Code.gs).
-// Set GOOGLE_SCRIPT_URL to the web app's /exec URL in .env.local and in your hosting provider.
+// The GOOGLE_SCRIPT_URL environment variable overrides the built-in URL below.
+const SCRIPT_URL =
+  process.env.GOOGLE_SCRIPT_URL ||
+  "https://script.google.com/macros/s/AKfycbxalQqw7wDhX8li5tO2esQCrgtj6DsNOFYDKV8I7ZPmsjybhTTdi2WSJ2gepsxqD46Reg/exec";
 
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
 const fail = (error: string, status: number) => NextResponse.json({ ok: false, error }, { status });
 
 export async function POST(req: Request) {
-  const scriptUrl = process.env.GOOGLE_SCRIPT_URL;
-  if (!scriptUrl) return fail("GOOGLE_SCRIPT_URL is not configured", 500);
-
   let body: Record<string, unknown>;
   try {
     body = await req.json();
@@ -36,7 +36,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    const res = await fetch(scriptUrl, {
+    const res = await fetch(SCRIPT_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(payload),

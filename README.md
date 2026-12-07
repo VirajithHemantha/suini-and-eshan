@@ -27,7 +27,7 @@ The guest's page (`/{name}`) greets them by name: "We cordially invite Mr. Sanja
 1. Open the sheet → **Extensions → Apps Script**, paste `google-apps-script/Code.gs`, save.
 2. Run `setup` once and authorise it. This creates the **RSVP** and **Wishes** sheets with headers.
 3. **Deploy → New deployment → Web app**. Set *Execute as: Me* and *Who has access: Anyone*. Copy the `/exec` URL.
-4. Put it in `.env.local` (see `.env.example`) and in your hosting provider's environment variables:
+4. The URL is built into `app/api/submit/route.ts`. To use a different deployment, change it there or set:
    `GOOGLE_SCRIPT_URL=https://script.google.com/macros/s/.../exec`
 
 Wishes are saved to the sheet only. The site never displays them.
