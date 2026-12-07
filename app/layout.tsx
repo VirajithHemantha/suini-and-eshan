@@ -19,8 +19,8 @@ const marcellus = Marcellus({ subsets: ["latin"], weight: "400", variable: "--fo
 
 export const metadata: Metadata = {
   title: `${invitation.bride} & ${invitation.groom} — Wedding Invitation`,
-  description: `Join us for the wedding of ${invitation.bride} & ${invitation.groom} on ${invitation.dateLong}.`,
-  openGraph: { images: ["/og.jpg"] },
+  description: `Join us for the wedding of ${invitation.bride} & ${invitation.groom} on ${invitation.dateLong} at ${invitation.venue.name}, ${invitation.venue.address}.`,
+  openGraph: { title: `${invitation.bride} & ${invitation.groom} — Wedding Invitation`, images: ["/og.jpg"] },
 };
 
 export const viewport: Viewport = { themeColor: "#4A6151" };

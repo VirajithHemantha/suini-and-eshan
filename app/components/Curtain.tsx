@@ -8,7 +8,7 @@ import { C, F, invitation as inv } from "../data";
 const shadow = "0 1px 10px rgba(255,253,248,0.9)";
 const ease = [0.65, 0, 0.35, 1] as const;
 
-export default function Curtain({ open, onOpen }: { open: boolean; onOpen: () => void }) {
+export default function Curtain({ open, onOpen, guest }: { open: boolean; onOpen: () => void; guest?: string }) {
   // lock page scroll while the curtain is closed
   useEffect(() => {
     document.documentElement.style.overflow = open ? "" : "hidden";
@@ -76,7 +76,7 @@ export default function Curtain({ open, onOpen }: { open: boolean; onOpen: () =>
                 </motion.span>
               </div>
               <p className="mb-4 text-[10px] uppercase tracking-[0.5em]" style={{ fontFamily: F.sans, color: C.gold, textShadow: shadow }}>
-                You&apos;re Invited
+                {guest ? `Dear ${guest}` : "You're Invited"}
               </p>
               <h2
                 className="mb-3 uppercase leading-[1.05]"
@@ -95,7 +95,7 @@ export default function Curtain({ open, onOpen }: { open: boolean; onOpen: () =>
                 <span className="block">{inv.groom}</span>
               </h2>
               <p className="mb-8 text-sm italic" style={{ fontFamily: F.body, color: C.ink, textShadow: shadow }}>
-                Request the honour of your presence
+                {inv.tagline}
               </p>
               <motion.button
                 type="button"

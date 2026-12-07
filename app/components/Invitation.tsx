@@ -1,21 +1,23 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MapPin, Shirt, Utensils } from "lucide-react";
+import { Clock, MapPin, Shirt } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { C, F, invitation as inv } from "../data";
 import Countdown from "./Countdown";
 import Curtain from "./Curtain";
 import Rsvp from "./Rsvp";
 import SaveTheDate from "./SaveTheDate";
+import Wishes from "./Wishes";
 import { archCard, DiamondDivider, Photo, Reveal, RingsIcon, SectionTitle } from "./ui";
 
 const NAV = [
   { id: "hero", label: "Home" },
   { id: "story", label: "Our Story" },
   { id: "events", label: "Details" },
-  { id: "rsvp", label: "RSVP" },
   { id: "venue", label: "Location" },
+  { id: "rsvp", label: "RSVP" },
+  { id: "wishes", label: "Wishes" },
 ];
 
 // [left %, size px, fall s, delay s, sway s, colour, opacity]
@@ -47,7 +49,7 @@ function Initials({ amp }: { amp: string }) {
   );
 }
 
-export default function Invitation() {
+export default function Invitation({ guest }: { guest?: string }) {
   const [opened, setOpened] = useState(false);
   const [active, setActive] = useState("hero");
   const audio = useRef<HTMLAudioElement>(null);
@@ -94,7 +96,7 @@ export default function Invitation() {
       }}
     >
       <audio ref={audio} src="/eucalyptus-seal/music.mp3" loop preload="auto" />
-      <Curtain open={opened} onOpen={open} />
+      <Curtain open={opened} onOpen={open} guest={guest} />
 
       {/* backdrops */}
       <div
@@ -178,7 +180,7 @@ export default function Invitation() {
               transition={{ duration: 1, delay: 0.9, ease }}
             >
               <span className="text-[0.72rem] font-medium uppercase tracking-[0.34em]" style={{ fontFamily: F.sans, color: C.gold }}>
-                Together with their families
+                {inv.tagline}
               </span>
               <h2 className="my-1" style={{ fontFamily: F.deco, color: C.green, lineHeight: 1 }}>
                 <span className="block uppercase tracking-[0.04em]" style={{ fontSize: "clamp(2.6rem, 7vw, 4.6rem)" }}>
@@ -191,12 +193,36 @@ export default function Invitation() {
                   {inv.groom}
                 </span>
               </h2>
-              <p className="max-w-[30ch] text-sm uppercase leading-[1.85] tracking-[0.15em] sm:text-[0.95rem]" style={{ color: C.ink, textWrap: "balance" }}>
-                request the honour of your presence at the celebration of their marriage
+              <p className="max-w-[36ch] text-[0.8rem] uppercase leading-[1.9] tracking-[0.12em] sm:text-[0.88rem]" style={{ color: C.ink, textWrap: "balance" }}>
+                {inv.brideParents}
+                <span className="block normal-case italic tracking-normal" style={{ color: C.muted, fontSize: "1.1em" }}>
+                  together with
+                </span>
+                {inv.groomParents}
               </p>
+              {guest ? (
+                <div className="flex flex-col items-center gap-1">
+                  <p className="text-[0.95rem] italic" style={{ color: C.muted }}>
+                    We cordially invite
+                  </p>
+                  <p className="max-w-full break-words px-2" style={{ fontFamily: F.script, color: C.gold, fontSize: "clamp(2rem,6vw,2.8rem)", lineHeight: 1.15 }}>
+                    {guest}
+                  </p>
+                  <p className="text-[0.95rem] italic" style={{ color: C.muted }}>
+                    to celebrate our special day with us.
+                  </p>
+                </div>
+              ) : (
+                <p className="max-w-[32ch] text-sm uppercase leading-[1.85] tracking-[0.15em] sm:text-[0.9rem]" style={{ color: C.ink, textWrap: "balance" }}>
+                  warmly request the honour of your presence to celebrate the wedding of their beloved children
+                </p>
+              )}
               <DiamondDivider />
               <p className="text-[0.95rem] uppercase tracking-[0.2em]" style={{ fontFamily: F.sans, color: C.green }}>
                 {inv.dateLong}
+              </p>
+              <p className="-mt-2 text-[0.85rem] uppercase tracking-[0.16em]" style={{ fontFamily: F.sans, color: C.muted }}>
+                {inv.venue.name} · {inv.venue.address.split(",")[0]}
               </p>
             </motion.div>
 
@@ -260,7 +286,7 @@ export default function Invitation() {
                   className="mb-1 grid h-16 w-16 place-items-center rounded-full transition-transform duration-300 group-hover:scale-110"
                   style={{ border: `1px solid ${C.goldLight}`, background: C.bg, color: C.green }}
                 >
-                  {ev.icon === "rings" ? <RingsIcon /> : <Utensils className="h-7 w-7" strokeWidth={1.3} aria-hidden />}
+                  {ev.icon === "rings" ? <RingsIcon /> : <Clock className="h-7 w-7" strokeWidth={1.3} aria-hidden />}
                 </span>
                 <h3 style={{ fontFamily: F.marcellus, color: C.green, fontSize: "clamp(1.05rem,2.7vw,1.35rem)", lineHeight: 1.25, letterSpacing: "0.08em" }}>{ev.title}</h3>
                 <div className="tracking-[0.06em]" style={{ fontFamily: F.marcellus, color: C.ink, fontSize: "clamp(0.95rem,2.4vw,1.1rem)" }}>
@@ -372,7 +398,11 @@ export default function Invitation() {
       </div>
 
       <div className="relative" style={{ zIndex: 2 }}>
-        <Rsvp />
+        <Rsvp guest={guest} />
+      </div>
+
+      <div className="relative" style={{ zIndex: 2 }}>
+        <Wishes guest={guest} />
       </div>
 
       {/* footer */}

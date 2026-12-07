@@ -25,25 +25,32 @@ export const F = {
 };
 
 export const invitation = {
-  bride: "Nethmi",
-  groom: "Kavindu",
-  initials: ["N", "K"] as const,
+  bride: "Suini",
+  groom: "Eshan",
+  initials: ["S", "E"] as const,
+  tagline: "The Beginning of Forever",
+  brideParents: "Daughter of Mr. & Mrs. Munasinghe",
+  groomParents: "Son of (Late) Mr. Abeydheera & Mrs. Abeydheera",
   // ISO date-time with Sri Lanka offset — drives the countdown & calendar links
-  weddingStart: "2027-12-12T09:45:00+05:30",
-  weddingEnd: "2027-12-12T23:30:00+05:30",
-  dateLong: "Sunday, December 12, 2027",
-  dateShort: "12 . 12 . 27",
-  rsvpBy: "Kindly respond by the 15th of November 2027",
+  weddingStart: "2027-01-08T09:30:00+05:30",
+  weddingEnd: "2027-01-08T15:00:00+05:30",
+  dateLong: "Friday, January 8, 2027",
+  dateShort: "08 . 01 . 27",
+  timeRange: "9.30 AM – 3.00 PM",
+  rsvpBy: "Kindly respond by the 25th of December 2026",
   maxGuests: 4,
+  rsvpContacts: [
+    { name: "Chandrasiri", phone: "076 659 0869" },
+    { name: "Rasika", phone: "077 712 5943" },
+  ],
 
   // Photos (set to null to show the "Your photo" placeholder)
   heroPhoto: "/photos/hero.webp" as string | null,
   storyPhoto: "/photos/story.webp" as string | null,
 
-
   events: [
-    { icon: "rings", title: "PORUWA CEREMONY", time: "9:45 AM", place: "Jetwing Lighthouse, Galle", detail: "Traditional Poruwa ceremony on the Ocean Lawn" },
-    { icon: "utensils", title: "RECEPTION", time: "6:30 PM", place: "Jetwing Lighthouse, Galle", detail: "Dinner, music and dancing in the Ballroom" },
+    { icon: "clock", title: "WEDDING CELEBRATION", time: "9.30 AM – 3.00 PM", place: "Rose Garden Hotel, Kadawatha", detail: "Join us for the celebration with family & friends" },
+    { icon: "rings", title: "PORUWA CEREMONY", time: "10.15 AM", place: "Rose Garden Hotel, Kadawatha", detail: "Traditional Poruwa ceremony" },
   ],
 
   dressCode: {
@@ -53,8 +60,34 @@ export const invitation = {
   },
 
   venue: {
-    name: "Jetwing Lighthouse",
-    address: "Dadella, Galle 80000, Sri Lanka",
+    name: "Rose Garden Hotel",
+    address: "Kadawatha, Sri Lanka",
   },
-
 };
+
+// ---------- personalised guest names (shared by /admin and the /[guest] page) ----------
+
+export const PREFIXES = ["Mr.", "Mrs.", "Miss", "Mr. & Mrs.", "Family", "Dear"] as const;
+export type Prefix = (typeof PREFIXES)[number];
+
+/** Combines the prefix and name, e.g. "Mr. Sanjaya", "Sanjaya and Family". "Dear" adds nothing — the greeting supplies it. */
+export function displayName(prefix: Prefix, name: string) {
+  const n = name.trim().replace(/\s+/g, " ");
+  if (!n) return "";
+  if (prefix === "Family") return `${n} and Family`;
+  if (prefix === "Dear") return n;
+  return `${prefix} ${n}`;
+}
+
+/** Reads the guest name back out of the URL segment; returns null for anything unusable. */
+export function guestFromSlug(slug: string) {
+  let s = slug;
+  try {
+    s = decodeURIComponent(slug);
+  } catch {
+    /* already decoded */
+  }
+  if (/\.(ico|png|jpe?g|gif|svg|webp|txt|xml|json|js|css|map|php)$/i.test(s)) return null; // stray file requests
+  s = s.replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 80);
+  return s || null;
+}
