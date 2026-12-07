@@ -41,8 +41,8 @@ export const invitation = {
   rsvpBy: "Kindly respond by the 25th of December 2026",
   maxGuests: 4,
   rsvpContacts: [
-    { name: "Chandrasiri", phone: "076 659 0869" },
-    { name: "Rasika", phone: "077 712 5943" },
+    { name: "Eshan", phone: "077 113 9255" },
+    { name: "Suini", phone: "076 659 0869" },
   ],
 
   // Couple illustration used in the hero and footer (set to null to show the "Your photo" placeholder)
