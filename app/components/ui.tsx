@@ -85,7 +85,7 @@ export function Photo({ src, label = "Your photo", small = false, fit = "cover",
       <img
         src={src}
         alt={alt}
-        className={`h-full w-full transition-transform duration-700 group-hover:scale-105 ${fit === "contain" ? "object-contain bg-white p-4" : "object-cover"}`}
+        className={`h-full w-full transition-transform duration-700 group-hover:scale-105 ${fit === "contain" ? "object-contain bg-white px-4 pb-3 pt-10" : "object-cover"}`}
       />
     );
   }

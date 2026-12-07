@@ -28,6 +28,7 @@ export const invitation = {
   bride: "Suini",
   groom: "Eshan",
   initials: ["S", "E"] as const,
+  siteUrl: "https://suini-and-eshan-weddinginvitation.vercel.app",
   tagline: "The Beginning of Forever",
   brideParents: "Daughter of Mr. & Mrs. Munasinghe",
   groomParents: "Son of (Late) Mr. Abeydheera & Mrs. Abeydheera",
@@ -44,20 +45,14 @@ export const invitation = {
     { name: "Rasika", phone: "077 712 5943" },
   ],
 
-  // Photos (set to null to show the "Your photo" placeholder)
-  heroPhoto: "/photos/hero.webp" as string | null,
-  storyPhoto: "/photos/story.webp" as string | null,
+  // Couple illustration used in the hero and footer (set to null to show the "Your photo" placeholder)
+  heroPhoto: "/photos/couple.webp" as string | null,
 
   events: [
     { icon: "clock", title: "WEDDING CELEBRATION", time: "9.30 AM – 3.00 PM", place: "Rose Garden Hotel, Kadawatha", detail: "Join us for the celebration with family & friends" },
     { icon: "rings", title: "PORUWA CEREMONY", time: "10.15 AM", place: "Rose Garden Hotel, Kadawatha", detail: "Traditional Poruwa ceremony" },
   ],
 
-  dressCode: {
-    title: "Formal / Traditional",
-    text: "Sarees, osariyas and suits in soft sage, olive green, ivory or gold would be lovely.",
-    palette: ["#4A6151", "#8FA58B", "#F8F3EA", "#D8BE84", "#C7A24B"],
-  },
 
   venue: {
     name: "Rose Garden Hotel",

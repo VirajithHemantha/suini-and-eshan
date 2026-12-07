@@ -18,6 +18,7 @@ const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "500", "
 const marcellus = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-marcellus" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(invitation.siteUrl),
   title: `${invitation.bride} & ${invitation.groom} — Wedding Invitation`,
   description: `Join us for the wedding of ${invitation.bride} & ${invitation.groom} on ${invitation.dateLong} at ${invitation.venue.name}, ${invitation.venue.address}.`,
   openGraph: { title: `${invitation.bride} & ${invitation.groom} — Wedding Invitation`, images: ["/og.jpg"] },
